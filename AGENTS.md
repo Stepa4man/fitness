@@ -1,0 +1,47 @@
+# AGENTS.md
+
+Personal fitness & health tracker for the repo owner. Data-first: the content is Markdown + CSV. The only code is one local sync script (`sync.py`). Agent role: log sessions, plan training, track metrics, analyze progress.
+
+## Repository shape
+
+- `profile.md` — owner baseline (stats, history, goals). Read this first every session.
+- `logs/` — dated session logs. One file per month: `logs/YYYY-MM.md`.
+- `metrics.csv` — time series of body + performance metrics (see header row for schema).
+- `plans/` — training/nutrition plans as Markdown.
+- `sync.py` — pulls activities + wellness from Garmin Connect into `metrics.csv` and `logs/`.
+- `imports/` — drop zone for Garmin/Strava bulk-export archives to parse (gitignored).
+
+Create any of these on first use if missing. Keep it flat; don't over-engineer directory structure.
+
+## Garmin sync
+
+- Data comes from Garmin Connect (owner tracks everything there; Strava free tier adds nothing).
+- Setup (Homebrew Python blocks global pip — use the venv): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Then copy `.env.example` → `.env` and fill in credentials.
+- Run with the venv interpreter: `.venv/bin/python sync.py` (last 7 days) or `.venv/bin/python sync.py --days 30` / `--start --end`.
+- Credentials live only in `.env` (gitignored) — never paste them into chat. Auth tokens cache in `~/.garminconnect`, so MFA is prompted once.
+- `sync.py` dedupes activities by `_(garmin:<id>)_` marker in log lines and never overwrites a manually-entered metric with an empty pull.
+- **Garmin cannot capture strength lifts (bench/squat/DL) or grip work** — those stay manual. Ask the owner for lift numbers + RPE and log them by hand.
+
+## Conventions
+
+- Dates: `YYYY-MM-DD`. Weight in kg, distance in km, height in cm.
+- Log entries: append, never rewrite history. Newest at top of the monthly file.
+- When logging a workout, capture: date, type (gym/crossfit/enduro/ebike/other), key lifts or ride stats, RPE or how it felt, notes.
+- Append body metrics to `metrics.csv` (weight, waist, VO2max, notable PRs) rather than burying them in prose.
+
+## Owner context (verify against `profile.md`; that file is source of truth)
+
+- DOB 1986-12-08. 185 cm, ~120 kg. Muscular with visceral/waist fat, round belly. Long torso, shorter limbs.
+- Background: combat sports (main), basketball, volleyball. Now primarily enduro MTB / e-MTB (most Sundays), occasional CrossFit, inconsistent gym.
+- Baselines: VO2max 35. Bench 140×2, squat 190×1, deadlift 200×1. **Grip endurance is a known weakness.**
+- Married; son (DOB 2023-01-20) who also likes bikes — family-friendly / weekend-time constraints matter for planning.
+
+## Goal
+
+Balanced: reduce visceral fat while preserving strength, improve VO2max/endurance, and fix grip endurance. When plans trade off, keep strength, prioritize fat loss + cardio, and fold grip work into existing sessions.
+
+## Working notes for the agent
+
+- Strength is high but VO2max (35) and body fat are the limiters — bias cardio/conditioning and diet advice accordingly, don't just add lifting volume.
+- Programming must fit an inconsistent schedule with a toddler: prefer flexible, low-friction plans over rigid splits.
+- Health/training advice: be direct and evidence-based. Flag anything that needs a doctor rather than guessing.

@@ -1,0 +1,135 @@
+# Powerlifting Strength Plan — Bench 180×2 Campaign
+
+**Created:** 2026-07-17 · **Updated:** 2026-07-18 (recovery feedback + week re-anchored to start Saturday)
+**Goal:** Bench 180 kg × 2 (long-term, 1.5–3 yr campaign), while proportionally raising squat & deadlift toward the "balanced powerlifter" ratios. Balanced recomp (slight deficit, high protein) — strength preserved/built while chipping visceral fat.
+**Schedule:** Training week runs **Sat → Sun → Tue → Thu** (Sat squat / Sun ride / Tue bench / Thu deadlift). Full gym. 4 weeks per wave (3 loading + 1 deload).
+**Current wave:** see `plans/wave-01.csv` for exact per-set weights and dates.
+
+---
+
+## Working maxes (1RM — verify with AMRAPs, update `profile.md`)
+
+| Lift | 1RM | Source |
+|------|-----|--------|
+| Bench | **150 kg** | 140×2 → ~149 (Epley); 130×5 (2 sets, full rest, separate session) → ~152. Both converge on ~150. |
+| Squat | **180 kg (provisional)** | Set 2026-07-18 from 165×3, but that session was under-recovered (lower-back DOMS was the limiter, not legs) → RPE likely inflated. True max may be higher (up to ~190). **Retest on a fully fresh squat day** (Wk3 AMRAP) before trusting. |
+| Deadlift | **200 kg** | 200×1 stated |
+
+> **Programming is off the 1RM directly** (no padded training max — you grind top sets well and recover fast, so the plan loads accordingly). The Week 3 AMRAP re-measures your true max every wave (see Progression).
+
+### Balance target (why squat/DL get bigger relative gains)
+Your bench is proportionally your strongest lift. A true powerlifter build wants roughly **bench < squat < deadlift**. Long-game targets ≈ **180 / 220 / 250**. Bench is the headline goal; squat & DL are the "catch up" lifts, so they take bigger relative jumps each wave.
+
+---
+
+## Weekly structure (week starts Saturday)
+
+- **Sat — Squat focus, upper-light** (heavy squat + bench *volume only*, kept lighter to protect Sunday's ride)
+- **Sun — Enduro ride** (easy e-bike recovery for now — see Sunday section)
+- **Tue — Bench focus** (heavy top set + backoff volume + upper accessories)
+- **Thu — Deadlift focus** (heavy pull + squat volume + posterior chain)
+
+Grip work is folded into every lifting day (your known weakness).
+
+---
+
+## Progression: heavy waves (3 loading weeks + deload)
+
+Each wave = **4 weeks**: 3 loading weeks + 1 deload. Main lift each week = **one hard top set + backoff volume sets**.
+
+> **RPE = Rate of Perceived Exertion** (1–10 scale) — how hard a set felt, measured by reps left in the tank:
+> - **RPE 10** = maximal, no reps left · **RPE 9** = ~1 rep left · **RPE 8** = ~2 reps left · **RPE 7** = ~3 reps left · **RPE 5–6** = easy, many reps left (deload)
+> - Example: if 130×4 felt like you *might* have gotten a 5th but not a 6th, that's RPE ~9. Log this in the `rpe` column — it tells us if the weights are dialed in.
+
+**Main-lift scheme (% of 1RM):**
+
+| Week | Top set | Backoff |
+|------|---------|---------|
+| 1 | **87% × 4** (RPE ~8–9) | 3×5 @ 80% |
+| 2 | **90% × 2** (RPE ~9) | 3×4 @ 82% |
+| 3 | **92% × 1+** (AMRAP) | 2×3 @ 85% |
+| 4 (deload) | 60% × 5 | 2×5 @ 55% (RPE 5–6) |
+
+\* Week 3 top set is **AMRAP** — as many reps as possible leaving ~1 in the tank. **This is the measurement.**
+
+### Self-correcting max (how a 150 base still reaches 180)
+The Week 3 AMRAP tells you your real max, so the plan grows itself:
+
+- Bench 137.5 (92%) for **4+ reps** → true 1RM ≈ 155–160 → next wave built on the higher number.
+- 137.5 for **1–2 reps** → 150 was accurate → standard small jump.
+
+**Standard jump per successful wave:** +2.5 kg bench, +5 kg squat & deadlift. Deload is **mandatory**, not optional — at this intensity 3×/week, skipping it stalls you or gets you hurt.
+
+---
+
+## The sessions (weights: see `wave-01.csv`)
+
+### SATURDAY — Squat focus (upper light, protect Sunday) — *week starts here*
+1. **Squat** — top set + backoff
+2. **Bench (volume only)** — 3× @ 80–85% (NOT to failure — ride tomorrow)
+3. **Front squat or leg press** — 3×8
+4. **Face pulls / rear delts** — 3×15 (shoulder health for heavy benching — *you liked these, keeper*)
+5. **Grip:** farmer's carries 3×40m
+
+### SUNDAY — Enduro ride
+- **Month 1-2 = E-BIKE, kept easy (recovery phase).** MTB climbs are unavoidable (it's a mountain), so use the e-MTB to cap the cardio/leg/lower-back cost the day after Saturday squats. Priority right now is protecting lifting recovery, not chasing cardio.
+- **Tradeoff:** e-bike does less for VO2max (still stuck at 35). Accepted for now — can't fix strength recovery and VO2max in the same block.
+- **Later (once lifting recovery is stable):** shift some Sundays back to the analog MTB and add **4×4 min hard climbing efforts** — that's what moves VO2max off 35. Not yet.
+
+### TUESDAY — Bench focus
+1. **Bench press** — 1 heavy top set + backoff (scheme above)
+2. **Close-grip bench** — 3×6–8 @ ~100 kg (triceps = lockout for 180)
+3. **Weighted pull-ups / rows** — 4×6–8 (pull:push balance)
+4. **Overhead press** — 3×8
+5. **Grip:** dead-hangs 3× max time
+
+### THURSDAY — Deadlift focus
+1. **Deadlift** — top set + backoff
+2. **Squat (volume)** — 3×5 @ 80% (not to failure — *watch lower back*)
+3. **Romanian deadlift** — 3×8 (*lighter if lower back is fatigued*)
+4. **Barbell row** — 3×8
+5. **Grip:** heavy static holds at lockout 3×20–30s (direct hit on your weakness)
+
+---
+
+## Nutrition (balanced recomp)
+
+- **Protein: 2.0–2.2 g/kg → ~200–210 g/day.** Non-negotiable for strength + fat loss.
+- Slight deficit: ~300–400 kcal below maintenance. Slow. Strength should hold or creep up.
+- Prioritize protein + veg; time most carbs around Tue/Thu/Sat sessions.
+- Watch the mirror/waist, not just the scale — recomp hides on the scale.
+
+---
+
+## Tracking
+
+- **Every lifting day:** fill in `actual_kg` / `actual_reps` / `rpe` in `wave-01.csv`. Log top-set PRs to `metrics.csv` (Garmin can't see lifts — manual).
+- **Weekly:** weight + **waist** (currently missing in `metrics.csv` — this is your fat-loss signal).
+- **Watch resting HR** — drifted 51→56 recently. If it stays elevated + AMRAP reps drop, you're under-recovered: take an extra deload.
+
+---
+
+## Milestones toward 180×2
+
+| Checkpoint | Bench 1RM | Note |
+|------------|-----------|------|
+| Now | ~150 | Start — 130×4 top set feels hard but doable |
+| ~3 mo | ~158 | Re-test via AMRAP |
+| ~6 mo | ~167 | 160×2 should feel solid |
+| ~12 mo | ~178 | 170×2 territory |
+| ~18–24 mo | ~189 | **180×2 becomes realistic** |
+
+Progress is not linear. Bench stalls are normal — when AMRAP reps stop climbing for 2 waves, that's when close-grip/triceps volume and diet get you unstuck.
+
+---
+
+## Recovery notes (learned from sessions)
+
+- **2026-07-18:** Came into the squat day with DOMS in back (Thu) + chest (Tue) still present, on top of hard riding the prior weeks. Session felt "killed." Lesson: with 3 lifting days + a hard Sunday ride, recovery is the bottleneck, not the loads. If DOMS from the previous session is still clearly present, **reduce the top-set intensity that day** (drop ~5-10% or cut a backoff set) rather than grinding.
+- **Lower back = suspected weak point.** It was the squat limiter and likely accumulates fatigue from deadlift + squat + back rows across the week. Watch it. Prioritize warm-up, brace hard, and don't stack heavy hinge + heavy squat on back-to-back fatigued days. RDLs and rows may need to go lighter until it catches up.
+- **Bench volume (120×5) sits right** — ~2 reps in reserve, keep it. Face pulls are a keeper (feels good on back/shoulders).
+
+## Red flags → see a doctor / back off
+- Sharp joint pain (shoulder/lower back), not muscle soreness
+- Resting HR climbing steadily + performance dropping for 2+ weeks
+- Any chest pain/dizziness under load — stop, get checked
