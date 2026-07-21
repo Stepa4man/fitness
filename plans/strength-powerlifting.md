@@ -11,11 +11,15 @@
 
 | Lift | 1RM | Source |
 |------|-----|--------|
-| Bench | **150 kg** | 140×2 → ~149 (Epley); 130×5 (2 sets, full rest, separate session) → ~152. Both converge on ~150. |
+| Bench | **150 kg (paused)** | 140×2 → ~149; 130×5 → ~152; confirmed 2026-07-21 by 130×4 PAUSED @ RPE 8. Number is correct *for paused training* — do not bump it for the pause. |
 | Squat | **180 kg (provisional)** | Set 2026-07-18 from 165×3, but that session was under-recovered (lower-back DOMS was the limiter, not legs) → RPE likely inflated. True max may be higher (up to ~190). **Retest on a fully fresh squat day** (Wk3 AMRAP) before trusting. |
-| Deadlift | **200 kg** | 200×1 stated |
+| Deadlift | **200 kg** | 200×1 stated. Re-verify as a dead-stop (no touch-and-go) max — may adjust. |
 
 > **Programming is off the 1RM directly** (no padded training max — you grind top sets well and recover fast, so the plan loads accordingly). The Week 3 AMRAP re-measures your true max every wave (see Progression).
+
+> ### ⚠️ All lifting is COMPETITION / PAUSED technique
+> As of 2026-07-21 the owner trains all main lifts powerlifting-style: **bench with a chest pause + referee commands, squat to full depth with control, deadlift dead-stop (no touch-and-go).**
+> **All 1RMs and %s in this plan are PAUSED maxes.** Do NOT convert a paused rep into a touch-and-go 1RM and raise the max — that double-counts the difficulty and makes weights too heavy. Paused training + paused max = same currency. This is the right choice for a *legitimate* 180×2 bench (a paused 180 counts; a bounced one doesn't). Absolute bar numbers will be a bit lower than touch-and-go, and that's expected.
 
 ### Balance target (why squat/DL get bigger relative gains)
 Your bench is proportionally your strongest lift. A true powerlifter build wants roughly **bench < squat < deadlift**. Long-game targets ≈ **180 / 220 / 250**. Bench is the headline goal; squat & DL are the "catch up" lifts, so they take bigger relative jumps each wave.
