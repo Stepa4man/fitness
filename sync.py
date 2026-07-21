@@ -173,6 +173,40 @@ def format_activity(a: dict) -> tuple[str, str, str]:
     return day, entry, aid
 
 
+STRENGTH_TYPES = ("strength_training", "indoor_cardio", "hiit")
+
+
+def fetch_exercise_sets(client, activity_id) -> list[str]:
+    """Return formatted 'Exercise: reps @ kg' lines for a strength activity.
+    Empty list if none / unavailable. Consecutive sets of the same exercise
+    are grouped onto one line."""
+    try:
+        data = client.get_activity_exercise_sets(activity_id)
+    except Exception:
+        return []
+    raw = (data or {}).get("exerciseSets") or []
+    grouped: list[tuple[str, list[str]]] = []
+    for st in raw:
+        if st.get("setType") != "ACTIVE":
+            continue
+        exs = st.get("exercises") or []
+        name = ""
+        if exs:
+            name = exs[0].get("name") or exs[0].get("category") or ""
+        name = (name or "exercise").replace("_", " ").title()
+        reps = st.get("repetitionCount")
+        wt = st.get("weight")
+        wt_kg = round(wt / 1000.0, 1) if isinstance(wt, (int, float)) and wt > 0 else None
+        if reps is None:
+            continue
+        piece = f"{reps}×{wt_kg:g}kg" if wt_kg else f"{reps} reps"
+        if grouped and grouped[-1][0] == name:
+            grouped[-1][1].append(piece)
+        else:
+            grouped.append((name, [piece]))
+    return [f"  - {name}: {', '.join(pieces)}" for name, pieces in grouped]
+
+
 def format_child_activity(child: dict, day: str, parent_id: str) -> tuple[str, str]:
     """Format one leg of a multi-sport activity. Uses its own garmin id so it
     dedupes independently, and tags the parent so they read as one session."""
@@ -248,6 +282,10 @@ def sync_activities(client, start: str, end: str, rows: dict[str, dict]) -> int:
                 c_entry, cid = format_child_activity(child, day, aid)
                 if cid and cid in seen:
                     continue
+                ctype = (child.get("activityTypeDTO") or {}).get("typeKey", "")
+                if any(t in ctype for t in STRENGTH_TYPES):
+                    for line in fetch_exercise_sets(client, cid):
+                        c_entry += "\n" + line
                 by_month.setdefault(mf, []).append(c_entry)
                 seen.add(cid)
                 added += 1
@@ -255,6 +293,10 @@ def sync_activities(client, start: str, end: str, rows: dict[str, dict]) -> int:
 
         if aid and aid in seen:
             continue
+        atype = (a.get("activityType") or {}).get("typeKey", "")
+        if any(t in atype for t in STRENGTH_TYPES):
+            for line in fetch_exercise_sets(client, aid):
+                entry += "\n" + line
         by_month.setdefault(mf, []).append(entry)
         added += 1
     for mf, entries in by_month.items():
@@ -290,7 +332,7 @@ def main() -> None:
 
     added = sync_activities(client, start, end, rows)
     print(f"Synced {start} .. {end}: {added} new activities logged, metrics.csv updated.")
-    print("Note: strength lifts (bench/squat/DL) and grip work are still manual — Garmin can't capture them.")
+    print("Note: strength set data is pulled when you log lifts in the Garmin app; sessions logged elsewhere still need manual entry.")
 
 
 if __name__ == "__main__":

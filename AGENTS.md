@@ -20,7 +20,7 @@ Create any of these on first use if missing. Keep it flat; don't over-engineer d
 - Run with the venv interpreter: `.venv/bin/python sync.py` (last 7 days) or `.venv/bin/python sync.py --days 30` / `--start --end`.
 - Credentials live only in `.env` (gitignored) — never paste them into chat. Auth tokens cache in `~/.garminconnect`, so MFA is prompted once.
 - `sync.py` dedupes activities by `_(garmin:<id>)_` marker in log lines and never overwrites a manually-entered metric with an empty pull.
-- **Garmin cannot capture strength lifts (bench/squat/DL) or grip work** — those stay manual. Ask the owner for lift numbers + RPE and log them by hand.
+- **Garmin captures strength sets (exercise/reps/weight) when the owner logs the workout in the Garmin app** — `sync.py` pulls these via `get_activity_exercise_sets` and writes them under the session in the monthly log. Sessions NOT logged in the app (or grip work Garmin has no exercise for) still need manual entry + RPE, which Garmin never records.
 
 ## Conventions
 
