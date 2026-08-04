@@ -11,9 +11,11 @@
 
 | Lift | 1RM | Source |
 |------|-----|--------|
-| Bench | **150 kg (paused)** | 140×2 → ~149; 130×5 → ~152; confirmed 2026-07-21 by 130×4 PAUSED @ RPE 8. Number is correct *for paused training* — do not bump it for the pause. |
-| Squat | **180 kg (provisional)** | Set 2026-07-18 from 165×3, but that session was under-recovered (lower-back DOMS was the limiter, not legs) → RPE likely inflated. True max may be higher (up to ~190). **Retest on a fully fresh squat day** (Wk3 AMRAP) before trusting. |
-| Deadlift | **200 kg** | 200×1 stated. Re-verify as a dead-stop (no touch-and-go) max — may adjust. |
+| Bench | **155 kg (paused)** | 130×4 paused @ RPE 8 (07-21); 08-04 did 140×5 slow/no-bounce EASY with 6+ in tank → real max ~160. Bumped 150→155 conservatively; likely goes higher after a fresh test. |
+| Squat | **~190 kg (provisional)** | 08-01 did 167.5×6 but STOPPED early (leg pain + sick), lots left → implied ~195+. The earlier 180 (from a fatigued 165×3) was an overcorrection. Set ~190 provisional; **confirm when leg is healthy.** |
+| Deadlift | **200 kg** | 200×1 stated. **Testing on 2026-07-30/Thu Wk3 session** as dead-stop max — will update. |
+
+> **Recovery plan (owner's call, 2026-08-04):** Finish Wk3 (deadlift test) → **deload week rests the lower back naturally** → re-assess after deload. If lower-back fatigue is STILL accumulating post-deload, then cut redundant spinal load (remove squat-volume from DL day, run 1 heavy squat + 1 heavy DL/week instead of 2 each). Don't restructure before the deload has a chance to fix it. Currently managing a mild cold + recurring leg pain by autoregulating (train, stop early when needed).
 
 > **Programming is off the 1RM directly** (no padded training max — you grind top sets well and recover fast, so the plan loads accordingly). The Week 3 AMRAP re-measures your true max every wave (see Progression).
 
