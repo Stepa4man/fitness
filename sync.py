@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -250,20 +251,47 @@ def expand_multisport(client, a: dict) -> list[dict] | None:
     return children or None
 
 
+_ENTRY_DATE_RE = re.compile(r"^- \*\*(\d{4}-\d{2}-\d{2})")
+
+
+def _split_entries(body: str) -> list[str]:
+    """Split a month-file body into entry blocks. Each block starts with a
+    '- **YYYY-MM-DD' line and includes its following indented lines (sets/notes)."""
+    blocks: list[str] = []
+    current: list[str] = []
+    for line in body.splitlines():
+        if line.startswith("- **"):
+            if current:
+                blocks.append("\n".join(current))
+            current = [line]
+        elif current:
+            current.append(line)
+    if current:
+        blocks.append("\n".join(current))
+    return blocks
+
+
+def _entry_date(block: str) -> str:
+    m = _ENTRY_DATE_RE.match(block)
+    return m.group(1) if m else "0000-00-00"
+
+
 def prepend_entries(month_file: Path, entries: list[str]) -> None:
+    """Merge new entries with existing ones and rewrite the file sorted by date
+    (newest first). Stable within a date so same-day ordering is preserved."""
     month_file.parent.mkdir(parents=True, exist_ok=True)
     header = f"# {month_file.stem}\n\n"
+    existing_blocks: list[str] = []
     if month_file.exists():
         body = month_file.read_text()
         if body.startswith("# "):
             first_nl = body.find("\n\n")
-            head = body[: first_nl + 2] if first_nl != -1 else header
-            rest = body[first_nl + 2:] if first_nl != -1 else body
-        else:
-            head, rest = header, body
-    else:
-        head, rest = header, ""
-    month_file.write_text(head + "\n".join(entries) + "\n" + rest)
+            body = body[first_nl + 2:] if first_nl != -1 else ""
+        existing_blocks = _split_entries(body)
+    all_blocks = list(entries) + existing_blocks
+    # Sort newest-first; stable sort keeps new-before-old within the same date.
+    all_blocks.sort(key=_entry_date, reverse=True)
+    month_file.write_text(header + "\n".join(b.rstrip() for b in all_blocks) + "\n")
 
 
 def sync_activities(client, start: str, end: str, rows: dict[str, dict]) -> int:
