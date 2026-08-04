@@ -11,7 +11,7 @@
 
 | Lift | 1RM | Source |
 |------|-----|--------|
-| Bench | **155 kg (paused)** | 130×4 paused @ RPE 8 (07-21); 08-04 did 140×5 slow/no-bounce EASY with 6+ in tank → real max ~160. Bumped 150→155 conservatively; likely goes higher after a fresh test. |
+| Bench | **160 kg (paused)** | 130×4 paused @ RPE 8 (07-21); 08-04 did 140×5 slow/no-bounce EASY with 6+ in tank *while sick* → real max ~160. Set to 160 (trust the data; Wk3 AMRAP self-corrects if too high). |
 | Squat | **~190 kg (provisional)** | 08-01 did 167.5×6 but STOPPED early (leg pain + sick), lots left → implied ~195+. The earlier 180 (from a fatigued 165×3) was an overcorrection. Set ~190 provisional; **confirm when leg is healthy.** |
 | Deadlift | **200 kg** | 200×1 stated. **Testing on 2026-07-30/Thu Wk3 session** as dead-stop max — will update. |
 
