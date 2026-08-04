@@ -135,6 +135,19 @@ Progress is not linear. Bench stalls are normal — when AMRAP reps stop climbin
 - **Lower back = suspected weak point.** It was the squat limiter and likely accumulates fatigue from deadlift + squat + back rows across the week. Watch it. Prioritize warm-up, brace hard, and don't stack heavy hinge + heavy squat on back-to-back fatigued days. RDLs and rows may need to go lighter until it catches up.
 - **Bench volume (120×5) sits right** — ~2 reps in reserve, keep it. Face pulls are a keeper (feels good on back/shoulders).
 
+## Wave 2 design intent (build after deload assessment)
+
+Decided 2026-08-04 based on 3-week Wave 1 review:
+
+- **Bench is progressing well & recovering EASILY** (130→135→140 top set; 140×5 felt easy even while sick). Chest/arms recover far faster than legs/back. → **Bench is under-stimulated and is the goal lift — add volume here.**
+- **Add a 2nd, lighter bench day** (volume/technique, paused) for more pressing frequency — bench responds well to frequency. Possibly on the current Saturday slot or a new day.
+- **Add bench top-set volume** (e.g. paused triples / multiple top sets instead of one heavy single) since recovery allows it.
+- **Keep triceps emphasis** (close-grip + add dips/extensions) — lockout is where heavy benches fail.
+- **Simultaneously CUT redundant lower-body spinal load** (the recovery limiter): drop squat-volume from deadlift day, run 1 heavy squat + 1 heavy DL/week instead of 2 each. This frees recovery for the added bench work — a clean trade.
+- **Re-test maxes fresh & healthy** before building Wave 2: bench (~160), squat (~190, was cut short by leg pain), deadlift (dead-stop). Update `profile.md`.
+
+> Net: shift volume from over-worked legs/back toward the under-worked, fast-recovering, goal-priority bench — without increasing total systemic fatigue.
+
 ## Red flags → see a doctor / back off
 - Sharp joint pain (shoulder/lower back), not muscle soreness
 - Resting HR climbing steadily + performance dropping for 2+ weeks
