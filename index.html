@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness — Training Plan</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --fg:#e6e8ec; --muted:#9aa0aa; --accent:#4ea1ff; --done:#2ecc71; --pending:#f1c40f; --border:#262a33; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--border); padding:14px 16px; z-index:10; }
+  header h1 { margin:0; font-size:18px; }
+  header .updated { color:var(--muted); font-size:12px; margin-top:2px; }
+  nav { display:flex; gap:8px; padding:10px 16px; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+  nav button { background:var(--card); color:var(--fg); border:1px solid var(--border); border-radius:20px; padding:6px 14px; font-size:13px; cursor:pointer; }
+  nav button.active { background:var(--accent); color:#001; border-color:var(--accent); font-weight:600; }
+  main { padding:16px; max-width:900px; margin:0 auto; }
+  .content { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  h1,h2,h3 { line-height:1.3; }
+  h2 { border-bottom:1px solid var(--border); padding-bottom:6px; margin-top:28px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; overflow-x:auto; display:block; }
+  th,td { border:1px solid var(--border); padding:6px 8px; text-align:left; white-space:nowrap; }
+  th { background:#1e222b; position:sticky; }
+  code { background:#1e222b; padding:2px 5px; border-radius:4px; font-size:90%; }
+  pre { background:#1e222b; padding:12px; border-radius:8px; overflow-x:auto; }
+  blockquote { border-left:3px solid var(--accent); margin:12px 0; padding:4px 14px; color:var(--muted); background:#141821; }
+  a { color:var(--accent); }
+  .badge-done { color:var(--done); font-weight:600; }
+  .badge-pending { color:var(--pending); font-weight:600; }
+  .loading { color:var(--muted); padding:40px; text-align:center; }
+  .csv-table td:first-child, .csv-table th:first-child { position:sticky; left:0; background:var(--card); }
+  footer { text-align:center; color:var(--muted); font-size:11px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>💪 Training Plan</h1>
+  <div class="updated" id="updated">loading latest…</div>
+</header>
+<nav id="nav"></nav>
+<main><div class="content" id="content"><div class="loading">Loading…</div></div></main>
+<footer>Live from GitHub · <a id="repolink" href="#">source</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+// Files to show as tabs: [label, path, type]
+const FILES = [
+  ["Plan",        "plans/strength-powerlifting.md", "md"],
+  ["Current Wave","plans/wave-01.csv",              "csv"],
+  ["Profile",     "profile.md",                     "md"],
+  ["Metrics",     "metrics.csv",                    "csv"],
+  ["Aug Log",     "logs/2026-08.md",                "md"],
+  ["Jul Log",     "logs/2026-07.md",                "md"],
+];
+
+const nav = document.getElementById("nav");
+const content = document.getElementById("content");
+let active = 0;
+
+function csvToTable(text) {
+  // minimal CSV parser handling quoted fields
+  const rows = [];
+  let row = [], cell = "", q = false;
+  for (let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else { if(c==='"')q=true; else if(c===','){row.push(cell);cell="";} else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell="";} else if(c!=='\r')cell+=c; }
+  }
+  if(cell.length||row.length){row.push(cell);rows.push(row);}
+  if(!rows.length) return "";
+  const head = rows[0], body = rows.slice(1).filter(r=>r.some(x=>x.trim()));
+  let html = '<table class="csv-table"><thead><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join("")+'</tr></thead><tbody>';
+  for(const r of body){
+    html += '<tr>'+r.map(c=>{
+      let cls="";
+      if(/^done/i.test(c)) cls=' class="badge-done"';
+      else if(/pending|only if|test/i.test(c)) cls=' class="badge-pending"';
+      return `<td${cls}>${esc(c)}</td>`;
+    }).join("")+'</tr>';
+  }
+  return html+'</tbody></table>';
+}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+async function load(i){
+  active=i;
+  [...nav.children].forEach((b,j)=>b.classList.toggle("active",j===i));
+  content.innerHTML='<div class="loading">Loading…</div>';
+  const [,path,type]=FILES[i];
+  try{
+    const res=await fetch(path+"?t="+Date.now());
+    if(!res.ok) throw new Error(res.status);
+    const text=await res.text();
+    content.innerHTML = type==="csv" ? csvToTable(text) : marked.parse(text);
+  }catch(e){
+    content.innerHTML='<div class="loading">Could not load '+path+' ('+e.message+')</div>';
+  }
+}
+
+FILES.forEach((f,i)=>{
+  const b=document.createElement("button");
+  b.textContent=f[0];
+  b.onclick=()=>load(i);
+  nav.appendChild(b);
+});
+
+// footer repo link + last updated from GitHub API
+(async()=>{
+  try{
+    const parts=location.hostname.split(".");
+    const user=parts[0];
+    const repo=location.pathname.split("/").filter(Boolean)[0]||"fitness";
+    document.getElementById("repolink").href=`https://github.com/${user}/${repo}`;
+    const r=await fetch(`https://api.github.com/repos/${user}/${repo}/commits?per_page=1`);
+    if(r.ok){const c=await r.json();const d=new Date(c[0].commit.author.date);
+      document.getElementById("updated").textContent="Last update: "+d.toLocaleString();}
+  }catch(e){ document.getElementById("updated").textContent=""; }
+})();
+
+load(0);
+</script>
+</body>
+</html>
