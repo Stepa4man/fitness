@@ -135,6 +135,17 @@ Progress is not linear. Bench stalls are normal — when AMRAP reps stop climbin
 - **Lower back = suspected weak point.** It was the squat limiter and likely accumulates fatigue from deadlift + squat + back rows across the week. Watch it. Prioritize warm-up, brace hard, and don't stack heavy hinge + heavy squat on back-to-back fatigued days. RDLs and rows may need to go lighter until it catches up.
 - **Bench volume (120×5) sits right** — ~2 reps in reserve, keep it. Face pulls are a keeper (feels good on back/shoulders).
 
+## Transition plan: deload → fresh test → recalibrate (owner's call 2026-08-05)
+
+Wave 1's Wk3 "tests" were all compromised (squat cut short by leg pain + sickness; bench done sick; deadlift never tested). So instead of testing on a tired/sick body:
+
+1. **Deload starts Thu 2026-08-06** (moved up — the pending heavy DL becomes a light deload DL). Full light week, standard deload (60%×5 / 55%×5, RPE 5-6) — recovers the lower back.
+2. **Test week (re-run Week 3), ~2026-08-15 onward** — re-run all 3 days fresh as AMRAP tests to capture true maxes: Sat squat (full-depth), Tue bench (paused), Thu deadlift (dead-stop — first real DL test).
+3. **Hard rule:** only test if **fully healthy**. If still sick / leg hurts → extend the deload another week; do NOT test compromised (that's what caused the squat 190→180 mistake).
+4. **After clean tests:** recalibrate all maxes → update `profile.md` → **rebuild as Wave 2 from Week 1** on the new numbers (incorporating the bench-volume / reduced-leg-load design below).
+
+See `wave-01.csv` rows tagged `DELOAD` / `TEST` for exact days & weights.
+
 ## Wave 2 design intent (build after deload assessment)
 
 Decided 2026-08-04 based on 3-week Wave 1 review:

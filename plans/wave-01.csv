@@ -50,16 +50,18 @@ week,day,date,session,exercise,sets,reps,target_kg,pct_1rm,actual_kg,actual_reps
 3,Tue,2026-08-04,Bench focus,Weighted pull-ups or rows,4,6-8,,,,,,pull:push balance
 3,Tue,2026-08-04,Bench focus,Overhead press,3,8,,,,,,
 3,Tue,2026-08-04,Bench focus,Grip: dead-hangs,3,max,,,,,,near-failure
-3,Thu,2026-08-06,Deadlift focus,Deadlift (top),1,1+,185.0,92%,,,,AMRAP - log reps
-3,Thu,2026-08-06,Deadlift focus,Deadlift (backoff),2,3,170.0,85%,,,,
-3,Thu,2026-08-06,Deadlift focus,Squat (volume),3,5,145.0,80%,,,,not to failure - watch lower back
-3,Thu,2026-08-06,Deadlift focus,Romanian deadlift,3,8,,,,,,lighter if low back fatigued
-3,Thu,2026-08-06,Deadlift focus,Barbell row,3,8,,,,,,
-3,Thu,2026-08-06,Deadlift focus,Grip: lockout holds,3,20-30s,,,,,,grip endurance
-4,Sat,2026-08-08,Deload Squat,Squat,1,5,107.5,60%,,,,deload - stay easy RPE 5-6
-4,Sat,2026-08-08,Deload Squat,Squat,2,5,100.0,55%,,,,
-4,Sun,2026-08-09,Enduro ride,E-MTB easy,1,,,,,,,e-bike easy spin
-4,Tue,2026-08-11,Deload Bench,Bench press,1,5,95.0,60%,,,,deload - stay easy RPE 5-6
-4,Tue,2026-08-11,Deload Bench,Bench press,2,5,87.5,55%,,,,
-4,Thu,2026-08-13,Deload Deadlift,Deadlift,1,5,120.0,60%,,,,deload - stay easy RPE 5-6
-4,Thu,2026-08-13,Deload Deadlift,Deadlift,2,5,110.0,55%,,,,
+DELOAD,Thu,2026-08-06,Deload Deadlift,Deadlift,1,5,120.0,60%,,,,DELOAD starts here (moved up) - stay easy RPE 5-6 - heavy DL test deferred to test week
+DELOAD,Thu,2026-08-06,Deload Deadlift,Deadlift,2,5,110.0,55%,,,,
+DELOAD,Sat,2026-08-08,Deload Squat,Squat,1,5,114.0,60%,,,,deload (60% of 190) - easy RPE 5-6
+DELOAD,Sat,2026-08-08,Deload Squat,Squat,2,5,105.0,55%,,,,
+DELOAD,Sun,2026-08-09,Enduro ride,E-MTB easy,1,,,,,,,e-bike easy spin
+DELOAD,Tue,2026-08-11,Deload Bench,Bench press,1,5,95.0,60%,,,,deload (60% of 160) - easy RPE 5-6
+DELOAD,Tue,2026-08-11,Deload Bench,Bench press,2,5,87.5,55%,,,,
+TEST,Sat,2026-08-15,Squat TEST,Squat (AMRAP),1,1+,175.0,92%,,,,ONLY IF HEALTHY - full depth/paused - go for max reps - reveals true squat max (~190?)
+TEST,Sat,2026-08-15,Squat TEST,Squat (backoff),2,3,162.5,85%,,,,skip if leg still hurts
+TEST,Sun,2026-08-16,Enduro ride,E-MTB easy,1,,,,,,,easy
+TEST,Tue,2026-08-18,Bench TEST,Bench (AMRAP),1,1+,147.5,92%,,,,ONLY IF HEALTHY - PAUSED - go for max reps - confirms bench 160
+TEST,Tue,2026-08-18,Bench TEST,Bench (backoff),2,3,135.0,85%,,,,
+TEST,Thu,2026-08-20,Deadlift TEST,Deadlift (AMRAP),1,1+,185.0,92%,,,,ONLY IF HEALTHY - DEAD-STOP (no touch-and-go) - first real DL test
+TEST,Thu,2026-08-20,Deadlift TEST,Deadlift (backoff),2,3,170.0,85%,,,,
+NOTE,,,,If NOT fully healthy on test week -> extend deload another week; do not test compromised. After test: recalibrate all maxes -> update profile.md -> rebuild as Wave 2 from Week 1,,,,,,,,
