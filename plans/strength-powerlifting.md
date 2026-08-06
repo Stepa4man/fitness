@@ -163,16 +163,21 @@ Decided 2026-08-04 based on 3-week Wave 1 review:
 
 Failure point is the **lockout → triceps** is the limiter. Fix = triceps volume 3×/week, all heads, spread across the week so no day is overloaded and the wrist/elbow niggle isn't aggravated:
 
-| Day | Focus | Pressing / triceps work |
-|-----|-------|-------------------------|
-| **Sat** | Squat | Bench volume 3×5 · **Weighted dips** 3×6–10 (fresh — Sat is a leg day) |
-| **Tue** | Bench | **Heavy bench** · **Close-grip 3–4×5–8** (proper heavy slot, not buried) · **EZ-bar overhead ext 3×8–12** |
-| **Thu** | Deadlift | **EZ-bar overhead ext 3×10–15** (lighter) — isolation only, no barbell press, no back/wrist cost on pull day |
+| Day | Exercise | Load | Reps | Leave in tank (RIR) |
+|-----|----------|------|------|---------------------|
+| **Sat** | Bench volume | ~80% bench 1RM (~128kg @160) | 3×5 | 2-3 RIR (not to failure — ride next day) |
+| **Sat** | **Weighted dips** | BW + belt to hit reps | 3×6-10 | 2-3 RIR; **last set 1-2 RIR** |
+| **Tue** | **Heavy bench** | per main scheme (87-92% 1RM) | top+backoff | top set 1-2 RIR |
+| **Tue** | **Close-grip bench** | **~70-80% of current bench 1RM** (~112-128kg @160) | 3-4×5-8 | 2-3 RIR |
+| **Tue** | **EZ overhead ext** | pick for the rep range | 3×8-12 | 1-2 RIR |
+| **Thu** | **EZ overhead ext** (lighter) | lighter than Tue | 3×10-15 | 2-3 RIR — **never to failure** (elbow care on pull day) |
 
-- **Close-grip** = main lockout builder (competition-style pressing, triceps bias). Give it a real heavy slot on Tue, don't bury it after everything else.
-- **Dips** = 2nd pressing angle + lower pec. Keep slight forward lean, elbows tucked-ish, don't go excessively deep (shoulder care). On Sat when upper body is fresh.
-- **EZ-bar overhead extension** = hits the triceps **long head** (crosses shoulder) that close-grip/dips under-work. EZ bar chosen deliberately: angled grip is **easier on the wrist/elbow** (owner has a recurring wrist→elbow niggle on rep 1 of heavy bench). Keep light–moderate, high reps, elbows not flared; if felt in the joint not the muscle, lighten.
-- Net effect: triceps hit 3×/week (all heads), bench frequency effectively 3× (heavy Tue + volume Sat + triceps Thu), **zero added lower-back or heavy-press load on the already-hard Thursday.**
+**How close to failure — the rule:** accessories run at **2-3 Reps In Reserve** (RIR), i.e. stop when you *could* do 2-3 more clean reps. Only the **last set of dips** goes to 1-2 RIR. **Never** take the overhead extension to failure (elbow/wrist niggle). Reasoning: 2-3 RIR gives ~95% of the growth with far less fatigue/injury risk, and keeps the main lifts (squat/bench/DL) the priority — accessories support, they don't compete.
+
+- **Close-grip %** rides *with* your bench max — ~70-80% of whatever your current bench 1RM is (weaker than flat bench, so it's a lower absolute weight). Bump it as bench climbs. Main lockout builder — real heavy slot on Tue, don't bury it.
+- **Dips** = 2nd pressing angle + lower pec. Slight forward lean, elbows tucked-ish, don't go excessively deep (shoulder care). Load by added weight to hit 6-10. On Sat when upper body is fresh.
+- **EZ overhead ext** = triceps **long head** (crosses shoulder) that close-grip/dips under-work. No true 1RM for isolations — program by reps + RIR, never %. EZ bar's angled grip is **easier on the wrist/elbow** (recurring rep-1 niggle). Elbows not flared; if felt in the joint not the muscle, lighten.
+- Net: triceps 3×/week (all heads), bench frequency effectively 3× (heavy Tue + volume Sat + triceps Thu), **zero added lower-back or heavy-press load on the already-hard Thursday.**
 
 ## Red flags → see a doctor / back off
 - Sharp joint pain (shoulder/lower back), not muscle soreness
