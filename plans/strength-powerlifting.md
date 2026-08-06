@@ -159,6 +159,21 @@ Decided 2026-08-04 based on 3-week Wave 1 review:
 
 > Net: shift volume from over-worked legs/back toward the under-worked, fast-recovering, goal-priority bench — without increasing total systemic fatigue.
 
+### Lockout accessories (decided 2026-08-05)
+
+Failure point is the **lockout → triceps** is the limiter. Fix = triceps volume 3×/week, all heads, spread across the week so no day is overloaded and the wrist/elbow niggle isn't aggravated:
+
+| Day | Focus | Pressing / triceps work |
+|-----|-------|-------------------------|
+| **Sat** | Squat | Bench volume 3×5 · **Weighted dips** 3×6–10 (fresh — Sat is a leg day) |
+| **Tue** | Bench | **Heavy bench** · **Close-grip 3–4×5–8** (proper heavy slot, not buried) · **EZ-bar overhead ext 3×8–12** |
+| **Thu** | Deadlift | **EZ-bar overhead ext 3×10–15** (lighter) — isolation only, no barbell press, no back/wrist cost on pull day |
+
+- **Close-grip** = main lockout builder (competition-style pressing, triceps bias). Give it a real heavy slot on Tue, don't bury it after everything else.
+- **Dips** = 2nd pressing angle + lower pec. Keep slight forward lean, elbows tucked-ish, don't go excessively deep (shoulder care). On Sat when upper body is fresh.
+- **EZ-bar overhead extension** = hits the triceps **long head** (crosses shoulder) that close-grip/dips under-work. EZ bar chosen deliberately: angled grip is **easier on the wrist/elbow** (owner has a recurring wrist→elbow niggle on rep 1 of heavy bench). Keep light–moderate, high reps, elbows not flared; if felt in the joint not the muscle, lighten.
+- Net effect: triceps hit 3×/week (all heads), bench frequency effectively 3× (heavy Tue + volume Sat + triceps Thu), **zero added lower-back or heavy-press load on the already-hard Thursday.**
+
 ## Red flags → see a doctor / back off
 - Sharp joint pain (shoulder/lower back), not muscle soreness
 - Resting HR climbing steadily + performance dropping for 2+ weeks
