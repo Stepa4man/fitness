@@ -166,7 +166,7 @@ Failure point is the **lockout → triceps** is the limiter. Fix = triceps volum
 | Day | Exercise | Load | Reps | Leave in tank (RIR) |
 |-----|----------|------|------|---------------------|
 | **Sat** | Bench volume | ~80% bench 1RM (~128kg @160) | 3×5 | 2-3 RIR (not to failure — ride next day) |
-| **Sat** | **Weighted dips** | BW + belt to hit reps | 3×6-10 | 2-3 RIR; **last set 1-2 RIR** |
+| **Sat** | **Weighted dips** | **+10 kg belt** (start; est. dip 1RM ~177kg sys @ BW 123 from +10×10 test 2026-08-06) | 3×8 | 2-3 RIR; **last set 1-2 RIR** |
 | **Tue** | **Heavy bench** | per main scheme (87-92% 1RM) | top+backoff | top set 1-2 RIR |
 | **Tue** | **Close-grip bench** | **~70-80% of current bench 1RM** (~112-128kg @160) | 3-4×5-8 | 2-3 RIR |
 | **Tue** | **EZ overhead ext** | pick for the rep range | 3×8-12 | 1-2 RIR |
@@ -175,7 +175,7 @@ Failure point is the **lockout → triceps** is the limiter. Fix = triceps volum
 **How close to failure — the rule:** accessories run at **2-3 Reps In Reserve** (RIR), i.e. stop when you *could* do 2-3 more clean reps. Only the **last set of dips** goes to 1-2 RIR. **Never** take the overhead extension to failure (elbow/wrist niggle). Reasoning: 2-3 RIR gives ~95% of the growth with far less fatigue/injury risk, and keeps the main lifts (squat/bench/DL) the priority — accessories support, they don't compete.
 
 - **Close-grip %** rides *with* your bench max — ~70-80% of whatever your current bench 1RM is (weaker than flat bench, so it's a lower absolute weight). Bump it as bench climbs. Main lockout builder — real heavy slot on Tue, don't bury it.
-- **Dips** = 2nd pressing angle + lower pec. Slight forward lean, elbows tucked-ish, don't go excessively deep (shoulder care). Load by added weight to hit 6-10. On Sat when upper body is fresh.
+- **Dips** = 2nd pressing angle + lower pec. Slight forward lean, elbows tucked-ish, don't go excessively deep (shoulder care). On Sat when upper body is fresh. **Start +10kg for 3×8** (tested +10×10 near-failure 2026-08-06). Progression: when both sets hit 10 clean, add +2.5kg and drop back to 8. Trust RIR over the number — if 8 has 4+ left, go +15kg.
 - **EZ overhead ext** = triceps **long head** (crosses shoulder) that close-grip/dips under-work. No true 1RM for isolations — program by reps + RIR, never %. EZ bar's angled grip is **easier on the wrist/elbow** (recurring rep-1 niggle). Elbows not flared; if felt in the joint not the muscle, lighten.
 - Net: triceps 3×/week (all heads), bench frequency effectively 3× (heavy Tue + volume Sat + triceps Thu), **zero added lower-back or heavy-press load on the already-hard Thursday.**
 
