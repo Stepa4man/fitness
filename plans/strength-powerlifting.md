@@ -11,7 +11,7 @@
 
 | Lift | 1RM | Source |
 |------|-----|--------|
-| Bench | **160 kg (paused)** | 130×4 paused @ RPE 8 (07-21); 08-04 did 140×5 slow/no-bounce EASY with 6+ in tank *while sick* → real max ~160. Set to 160 (trust the data; Wk3 AMRAP self-corrects if too high). |
+| Bench | **162.5 kg (paused)** | Confirmed 08-27: 147.5×4 (last rep slight spotter help) → ~4RM → 1RM ~163-165. Set 162.5 (round down; last rep assisted). Progressing well: 140×3 → 145×2 → 147.5×4 over Aug. |
 | Squat | **~190 kg (provisional)** | 08-01 did 167.5×6 but STOPPED early (leg pain + sick), lots left → implied ~195+. The earlier 180 (from a fatigued 165×3) was an overcorrection. Set ~190 provisional; **confirm when leg is healthy.** |
 | Deadlift | **200 kg** | 200×1 stated. **Testing on 2026-07-30/Thu Wk3 session** as dead-stop max — will update. |
 
@@ -154,7 +154,7 @@ Decided 2026-08-04 based on 3-week Wave 1 review:
 - **Add a 2nd, lighter bench day** (volume/technique, paused) for more pressing frequency — bench responds well to frequency. Possibly on the current Saturday slot or a new day.
 - **Add bench top-set volume** (e.g. paused triples / multiple top sets instead of one heavy single) since recovery allows it.
 - **Keep triceps emphasis** (close-grip + add dips/extensions) — lockout is where heavy benches fail.
-- **Simultaneously CUT redundant lower-body spinal load** (the recovery limiter): drop squat-volume from deadlift day, run 1 heavy squat + 1 heavy DL/week instead of 2 each. This frees recovery for the added bench work — a clean trade.
+- **Lower back is the confirmed #1 limiter** (Aug: "every deadlift attempt → lower-back problems in different places," tires fast on bending/flexion; cutting squat/DL improved it). Wave 2 approach: **keep deadlift but MUCH lighter** — load the back only as much as it tolerates — **and add dedicated core/lower-back resilience work** (bracing, carries, back extensions, anti-flexion core) to build tolerance before re-loading heavy. Do NOT chase heavy DL until the back's capacity catches up. Still cut redundant spinal load (no squat-volume stacked on DL day).
 - **Re-test maxes fresh & healthy** before building Wave 2: bench (~160), squat (~190, was cut short by leg pain), deadlift (dead-stop). Update `profile.md`.
 
 > Net: shift volume from over-worked legs/back toward the under-worked, fast-recovering, goal-priority bench — without increasing total systemic fatigue.
