@@ -18,7 +18,7 @@
 | | Now (Dec 2026) | Target |
 |---|---|---|
 | Body weight | 121.5 kg | ~110 kg |
-| FTP | ~185–190 W (est., test Jan 5) | ~220 W |
+| FTP | ~190–200 W (est., test Jan 5) | ~220 W |
 | W/kg | ~1.55 | ~2.0 |
 | VO2max (Garmin) | 35 | up |
 
@@ -133,7 +133,7 @@ Fan on, no heavy legs the day before, carbs 2–3 h before, **ERG off** for the 
 1. Warm-up 10 min 100–130 W + 3 × 1 min @ 230 W
 2. **5 min @ 240–250 W** (empties the anaerobic reserve — important for this profile)
 3. 10 min easy
-4. **20 min:** 190–195 W first 10 min (feels too easy — hold back) → +5 W if good → last 2 min everything. If fading, drop 10–15 W for 1 min, don't stop.
+4. **20 min:** 195–200 W first 10 min (feels too easy — hold back; raised from 190–195 after the Dec 13 easy ride + eCP 199) → +5 W if good → last 2 min everything. If fading, drop 10–15 W for 1 min, don't stop.
 5. 10 min cool-down
 
 ---
