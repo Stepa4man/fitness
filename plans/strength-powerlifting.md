@@ -1,5 +1,7 @@
 # Powerlifting Strength Plan — Bench 180×2 Campaign
 
+> **⏸ On hold since 2026-12-15.** Priority is now fat loss + climbing (see [training-plan.md](training-plan.md)). Lifting runs as Day A/B/C in Intervals.icu: upper body Mon/Wed, the only leg session Fri (squat/deadlift alternating). Bench target during the cut: **hold 160+ paused**; resume the 180×2 campaign after reaching goal weight. Kept below for reference.
+
 **Created:** 2026-07-17 · **Updated:** 2026-07-18 (recovery feedback + week re-anchored to start Saturday)
 **Goal:** Bench 180 kg × 2 (long-term, 1.5–3 yr campaign), while proportionally raising squat & deadlift toward the "balanced powerlifter" ratios. Balanced recomp (slight deficit, high protein) — strength preserved/built while chipping visceral fat.
 **Schedule:** Training week runs **Sat → Sun → Tue → Thu** (Sat squat / Sun ride / Tue bench / Thu deadlift). Full gym. 4 weeks per wave (3 loading + 1 deload).

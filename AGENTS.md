@@ -22,6 +22,13 @@ Create any of these on first use if missing. Keep it flat; don't over-engineer d
 - `sync.py` dedupes activities by `_(garmin:<id>)_` marker in log lines and never overwrites a manually-entered metric with an empty pull.
 - **Garmin captures strength sets (exercise/reps/weight) when the owner logs the workout in the Garmin app** — `sync.py` pulls these via `get_activity_exercise_sets` and writes them under the session in the monthly log. Sessions NOT logged in the app (or grip work Garmin has no exercise for) still need manual entry + RPE, which Garmin never records.
 
+## Intervals.icu
+
+- Training calendar (planned sessions, FTP, power curves) lives in Intervals.icu and syncs to MyWhoosh / Rouvy. `plans/training-plan.md` explains the plan; Intervals holds the sessions.
+- The Intervals MCP connector is gated (owner is on the free plan). Use the REST API instead: basic auth `API_KEY:<key>`, key in `.env` as `INTERVALS_API_KEY` (owner adds it; agent must not touch `.env`). Athlete id `0` = key owner. Python `urllib` needs a custom `User-Agent` header (default one gets 403).
+- Workout text gotchas: a repeat block (`3x`) needs a blank line before it; never put numbers in step cue text (`160s` parses as 160 seconds, `+5 W` as power).
+- VO2 Max targets are fixed watts on purpose (don't rescale with FTP). Preview bulk calendar changes before applying.
+
 ## Git push
 
 The repo belongs to the personal GitHub account `Stepa4man`, but the machine's active `gh` account is the work account `sfurman-techdivision` (403 on push). Push by switching temporarily and always switching back:
@@ -48,7 +55,7 @@ Never leave `Stepa4man` as the active account, and don't change global git/gh co
 
 ## Goal
 
-Balanced: reduce visceral fat while preserving strength, improve VO2max/endurance, and fix grip endurance. When plans trade off, keep strength, prioritize fat loss + cardio, and fold grip work into existing sessions.
+Priority order (updated 2026-12-15, details in `plans/training-plan.md`): (1) lose weight gradually (~0.5 kg/week) while keeping muscle, (2) climb the local trail lap 3× with few stops, (3) long enduro days fresh on top, (4) bench 180×2 — lower priority, hold 160+ during the cut. Fold grip work into existing sessions.
 
 ## Working notes for the agent
 
