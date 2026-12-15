@@ -22,6 +22,16 @@ Create any of these on first use if missing. Keep it flat; don't over-engineer d
 - `sync.py` dedupes activities by `_(garmin:<id>)_` marker in log lines and never overwrites a manually-entered metric with an empty pull.
 - **Garmin captures strength sets (exercise/reps/weight) when the owner logs the workout in the Garmin app** — `sync.py` pulls these via `get_activity_exercise_sets` and writes them under the session in the monthly log. Sessions NOT logged in the app (or grip work Garmin has no exercise for) still need manual entry + RPE, which Garmin never records.
 
+## Git push
+
+The repo belongs to the personal GitHub account `Stepa4man`, but the machine's active `gh` account is the work account `sfurman-techdivision` (403 on push). Push by switching temporarily and always switching back:
+
+```
+gh auth switch -u Stepa4man && git push; rc=$?; gh auth switch -u sfurman-techdivision; exit $rc
+```
+
+Never leave `Stepa4man` as the active account, and don't change global git/gh config.
+
 ## Conventions
 
 - Dates: `YYYY-MM-DD`. Weight in kg, distance in km, height in cm.
