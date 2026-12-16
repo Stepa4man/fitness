@@ -4,7 +4,9 @@ Garmin Connect -> local fitness repo sync.
 
 Reads credentials from a local .env (never committed), logs into Garmin,
 and appends recent activities + body/wellness metrics into this repo:
-  - metrics.csv           (weight, VO2max, resting HR per day)
+  - metrics.csv           (per day: weight, VO2max, resting HR, HRV, sleep,
+                           stress, Body Battery, respiration, SpO2, steps,
+                           intensity minutes, training status)
   - logs/YYYY-MM.md       (activity/ride/workout entries, newest at top)
 
 Auth tokens are cached under ~/.garminconnect so MFA is only asked once.
@@ -32,6 +34,11 @@ TOKENSTORE = os.path.expanduser(os.environ.get("GARMINTOKENS", "~/.garminconnect
 
 METRICS_HEADER = [
     "date", "weight_kg", "waist_cm", "vo2max", "resting_hr",
+    # daily health (Garmin): recovery, sleep, stress, energy, activity
+    "hrv_ms", "hrv_status", "sleep_h", "sleep_score", "deep_sleep_h", "rem_sleep_h",
+    "sleep_stress", "stress_avg", "body_battery_high", "body_battery_low",
+    "body_battery_wake", "respiration_sleep", "spo2_avg", "spo2_low",
+    "steps", "intensity_min", "active_kcal", "training_status",
     "bench_kg", "squat_kg", "deadlift_kg", "notes",
 ]
 
@@ -129,6 +136,68 @@ def fetch_wellness(client, day: str, rows: dict[str, dict]) -> None:
         pass
     if any(v is not None for v in (weight, vo2, rhr)):
         merge_metric(rows, day, weight_kg=weight, vo2max=vo2, resting_hr=rhr)
+    merge_metric(rows, day, **fetch_health(client, day))
+
+
+def _hours(secs):
+    return round(secs / 3600.0, 1) if isinstance(secs, (int, float)) and secs > 0 else None
+
+
+def fetch_health(client, day: str) -> dict:
+    """Daily health beyond weight/VO2/RHR: HRV, sleep, stress, Body Battery,
+    respiration, SpO2, steps, intensity minutes, training status.
+    Every source is optional: devices/settings differ (e.g. SpO2 needs pulse ox on,
+    Fenix 6 has no Training Readiness)."""
+    out: dict = {}
+    try:
+        st = client.get_stats(day) or {}
+        vig = st.get("vigorousIntensityMinutes") or 0
+        mod = st.get("moderateIntensityMinutes") or 0
+        out.update(
+            stress_avg=st.get("averageStressLevel") if (st.get("averageStressLevel") or -1) >= 0 else None,
+            body_battery_high=st.get("bodyBatteryHighestValue"),
+            body_battery_low=st.get("bodyBatteryLowestValue"),
+            body_battery_wake=st.get("bodyBatteryAtWakeTime"),
+            steps=st.get("totalSteps"),
+            intensity_min=(mod + 2 * vig) or None,  # Garmin counts vigorous double
+            active_kcal=round(st["activeKilocalories"]) if st.get("activeKilocalories") else None,
+            spo2_avg=st.get("averageSpo2"),
+            spo2_low=st.get("lowestSpo2"),
+        )
+    except Exception:
+        pass
+    try:
+        hrv = (client.get_hrv_data(day) or {}).get("hrvSummary") or {}
+        out.update(hrv_ms=hrv.get("lastNightAvg"), hrv_status=hrv.get("status"))
+    except Exception:
+        pass
+    try:
+        sl = (client.get_sleep_data(day) or {}).get("dailySleepDTO") or {}
+        score = ((sl.get("sleepScores") or {}).get("overall") or {}).get("value")
+        out.update(
+            sleep_h=_hours(sl.get("sleepTimeSeconds")),
+            sleep_score=score,
+            deep_sleep_h=_hours(sl.get("deepSleepSeconds")),
+            rem_sleep_h=_hours(sl.get("remSleepSeconds")),
+            sleep_stress=round(sl["avgSleepStress"]) if sl.get("avgSleepStress") else None,
+            respiration_sleep=sl.get("averageRespirationValue"),
+        )
+        if out.get("spo2_avg") is None and sl.get("averageSpO2Value"):
+            out.update(spo2_avg=sl.get("averageSpO2Value"), spo2_low=sl.get("lowestSpO2Value"))
+    except Exception:
+        pass
+    try:
+        ts = (client.get_training_status(day) or {}).get("mostRecentTrainingStatus") or {}
+        latest = ts.get("latestTrainingStatusData") or {}
+        for dev in latest.values():
+            if isinstance(dev, dict) and dev.get("calendarDate") == day:
+                phrase = dev.get("trainingStatusFeedbackPhrase") or dev.get("trainingStatus")
+                if phrase:
+                    out["training_status"] = str(phrase).split("_")[0] if str(phrase)[:1].isalpha() else phrase
+                break
+    except Exception:
+        pass
+    return {k: v for k, v in out.items() if v not in (None, "")}
 
 
 # ---------- activity logging ----------

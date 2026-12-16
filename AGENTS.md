@@ -19,6 +19,7 @@ Create any of these on first use if missing. Keep it flat; don't over-engineer d
 - Setup (Homebrew Python blocks global pip — use the venv): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Then copy `.env.example` → `.env` and fill in credentials.
 - Run with the venv interpreter: `.venv/bin/python sync.py` (last 7 days) or `.venv/bin/python sync.py --days 30` / `--start --end`.
 - Credentials live only in `.env` (gitignored) — never paste them into chat. Auth tokens cache in `~/.garminconnect`, so MFA is prompted once.
+- `sync.py` also writes daily health to `metrics.csv`: HRV (+ status), sleep (hours, score, deep/REM, sleep stress, respiration), stress avg, Body Battery (high/low/at wake), SpO2 (empty while pulse ox is off on the watch), steps, intensity minutes, active kcal, training status. Fenix 6 has no Training Readiness. Readiness rule of thumb: resting HR ≥ 5 above usual or HRV clearly below the 7-day average → swap a hard session for easy.
 - `sync.py` dedupes activities by `_(garmin:<id>)_` marker in log lines and never overwrites a manually-entered metric with an empty pull.
 - **Garmin captures strength sets (exercise/reps/weight) when the owner logs the workout in the Garmin app** — `sync.py` pulls these via `get_activity_exercise_sets` and writes them under the session in the monthly log. Sessions NOT logged in the app (or grip work Garmin has no exercise for) still need manual entry + RPE, which Garmin never records.
 
@@ -30,7 +31,7 @@ Create any of these on first use if missing. Keep it flat; don't over-engineer d
   - `wellness --days N` (resting HR, HRV, sleep, steps, weight — synced from Garmin) · `fitness --days N` (CTL/ATL/form) · `events --oldest --newest` (planned calendar) · `curves --kind power|hr|pace` · `gear`
   - `dump --days N` → everything incl. per-second streams into `imports/intervals/` (gitignored)
   - `raw METHOD PATH [--data body.json]` for anything else, including calendar writes (`PUT /athlete/0/events/<id>`, `POST /athlete/0/events`).
-- Data sources in Intervals: Garmin (outdoor rides, lifting, wellness), MyWhoosh / Rouvy / Zwift (indoor rides with power). Garmin wellness in Intervals is limited to RHR, HRV, sleep, steps, floors, occasional weight/VO2max — no stress/body battery/SpO2 (those would need `sync.py`).
+- Data sources in Intervals: Garmin (outdoor rides, lifting, wellness), MyWhoosh / Rouvy / Zwift (indoor rides with power). Garmin wellness in Intervals is limited to RHR, HRV, sleep, steps, floors, occasional weight/VO2max — no stress/Body Battery/SpO2 — those come from `sync.py` into `metrics.csv`.
 - Workout text gotchas: a repeat block (`3x`) needs a blank line before it; never put numbers in step cue text (`160s` parses as 160 seconds, `+5 W` as power).
 - VO2 Max targets are fixed watts on purpose (don't rescale with FTP). Preview bulk calendar changes before applying.
 
