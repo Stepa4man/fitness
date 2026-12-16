@@ -25,7 +25,12 @@ Create any of these on first use if missing. Keep it flat; don't over-engineer d
 ## Intervals.icu
 
 - Training calendar (planned sessions, FTP, power curves) lives in Intervals.icu and syncs to MyWhoosh / Rouvy. `plans/training-plan.md` explains the plan; Intervals holds the sessions.
-- The Intervals MCP connector is gated (owner is on the free plan). Use the REST API instead: basic auth `API_KEY:<key>`, key in `.env` as `INTERVALS_API_KEY` (owner adds it; agent must not touch `.env`). Athlete id `0` = key owner. Python `urllib` needs a custom `User-Agent` header (default one gets 403).
+- The Intervals MCP connector is gated (owner is on the free plan). **Use `intervals.py`** (stdlib only, `python3 intervals.py ...`): it loads `INTERVALS_API_KEY` from `.env` itself and never prints it, so the agent never touches `.env` (blocked by the safety hook) and the key never appears in commands or chat. Run `python3 intervals.py -h` for all commands:
+  - `athlete` (FTP, zones, sport settings) · `activities --days N` · `activity ID` (full detail + intervals) · `streams ID --every 60` (per-minute power/HR/cadence/torque…; `--raw` = per second)
+  - `wellness --days N` (resting HR, HRV, sleep, steps, weight — synced from Garmin) · `fitness --days N` (CTL/ATL/form) · `events --oldest --newest` (planned calendar) · `curves --kind power|hr|pace` · `gear`
+  - `dump --days N` → everything incl. per-second streams into `imports/intervals/` (gitignored)
+  - `raw METHOD PATH [--data body.json]` for anything else, including calendar writes (`PUT /athlete/0/events/<id>`, `POST /athlete/0/events`).
+- Data sources in Intervals: Garmin (outdoor rides, lifting, wellness), MyWhoosh / Rouvy / Zwift (indoor rides with power). Garmin wellness in Intervals is limited to RHR, HRV, sleep, steps, floors, occasional weight/VO2max — no stress/body battery/SpO2 (those would need `sync.py`).
 - Workout text gotchas: a repeat block (`3x`) needs a blank line before it; never put numbers in step cue text (`160s` parses as 160 seconds, `+5 W` as power).
 - VO2 Max targets are fixed watts on purpose (don't rescale with FTP). Preview bulk calendar changes before applying.
 
